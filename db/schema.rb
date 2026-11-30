@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_18_064109) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_30_102319) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -55,6 +55,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_18_064109) do
     t.string "author_name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "publisher_id"
+    t.index ["publisher_id"], name: "index_authors_on_publisher_id"
   end
 
   create_table "book_availability_subscriptions", force: :cascade do |t|
@@ -75,6 +77,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_18_064109) do
     t.index ["book_id"], name: "index_book_copies_on_book_id"
   end
 
+  create_table "book_details", force: :cascade do |t|
+    t.bigint "book_id", null: false
+    t.string "edition"
+    t.string "language"
+    t.integer "page_count"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["book_id"], name: "index_book_details_on_book_id", unique: true
+  end
+
   create_table "books", force: :cascade do |t|
     t.string "title"
     t.string "isbn"
@@ -84,8 +96,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_18_064109) do
     t.datetime "updated_at", null: false
     t.bigint "author_id", null: false
     t.bigint "genre_id", null: false
+    t.bigint "previous_book_id"
     t.index ["author_id"], name: "index_books_on_author_id"
     t.index ["genre_id"], name: "index_books_on_genre_id"
+    t.index ["previous_book_id"], name: "index_books_on_previous_book_id"
+  end
+
+  create_table "books_tags", id: false, force: :cascade do |t|
+    t.bigint "book_id", null: false
+    t.bigint "tag_id", null: false
+    t.index ["book_id", "tag_id"], name: "index_books_tags_on_book_id_and_tag_id"
+    t.index ["tag_id", "book_id"], name: "index_books_tags_on_tag_id_and_book_id"
   end
 
   create_table "departments", force: :cascade do |t|
@@ -98,6 +119,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_18_064109) do
     t.string "genre_name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "publishers", force: :cascade do |t|
+    t.string "name"
+    t.string "email"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "phone"
+    t.string "website"
+  end
+
+  create_table "reviews", force: :cascade do |t|
+    t.integer "rating"
+    t.text "comment"
+    t.string "reviewable_type", null: false
+    t.bigint "reviewable_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["reviewable_type", "reviewable_id"], name: "index_reviews_on_reviewable"
   end
 
   create_table "revoked_tokens", force: :cascade do |t|
@@ -132,6 +172,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_18_064109) do
     t.index ["department_id"], name: "index_students_on_department_id"
   end
 
+  create_table "tags", force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "users", force: :cascade do |t|
     t.bigint "department_id", null: false
     t.string "username"
@@ -145,10 +191,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_18_064109) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "authors", "publishers"
   add_foreign_key "book_availability_subscriptions", "books"
   add_foreign_key "book_availability_subscriptions", "students"
   add_foreign_key "book_copies", "books"
+  add_foreign_key "book_details", "books"
   add_foreign_key "books", "authors"
+  add_foreign_key "books", "books", column: "previous_book_id"
   add_foreign_key "books", "genres"
   add_foreign_key "statuses", "book_copies"
   add_foreign_key "statuses", "students"
