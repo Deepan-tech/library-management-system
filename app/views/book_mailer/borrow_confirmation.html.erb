@@ -1,0 +1,17 @@
+<h2>Hello <%= @student.username %>,</h2>
+
+<p>Your book has been borrowed successfully!</p>
+
+<p><strong>Newly borrowed book:</strong></p>
+
+<p>
+  Book Name: <%= @book.title %><br>
+  Borrowed Date: <%= @status.barrowed_at.strftime("%d-%m-%Y") %><br>
+  Due Date: <%= @status.due_at.strftime("%d-%m-%Y") %>
+</p>
+
+<p>Your complete borrowing history is available in the attached PDF.</p>
+
+<p>Please return your books on or before their respective due dates.</p>
+
+<p>Thank you!</p>

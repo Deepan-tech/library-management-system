@@ -18,7 +18,7 @@ class BooksDatatable
         search: "%#{search_value}%"
       )
     end
-
+    
     
     genre_id = @params[:genre_id]
 
@@ -54,8 +54,6 @@ books = books.order("#{column_name} #{direction}")
     length = [length, 100].min
 
     books = books.offset(start).limit(length)
-
-    
     {
       draw: @params[:draw].to_i,
       recordsTotal: total_records,
@@ -70,5 +68,4 @@ books = books.order("#{column_name} #{direction}")
       end
     }
   end
-
 end

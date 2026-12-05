@@ -4,6 +4,7 @@ class BorrowingsController < ApplicationController
   def create
     @book_copy = BookCopy.find(params[:id]) 
     borrowed = false
+    borrowed_status = nil
 
     BookCopy.transaction do
       @book_copy.lock!
@@ -11,13 +12,13 @@ class BorrowingsController < ApplicationController
       if @book_copy.copy_status == "available" &&
          !Status.exists?(book_copy_id: @book_copy.id, return_at: nil)
 
-        Status.create!(
+        borrowed_status = Status.create!(
           student_id: session[:student_id],
           book_copy_id: @book_copy.id,
           barrowed_at: Time.current,
           due_at: 14.days.from_now,
           return_at: nil
-        )
+          )
 
         @book_copy.update!(copy_status: "borrowed")
         borrowed = true
@@ -25,6 +26,9 @@ class BorrowingsController < ApplicationController
     end 
 
     if borrowed
+       BookMailer.with(status: borrowed_status)
+            .borrow_confirmation
+            .deliver_now
       redirect_to "/my-books"
     else
       redirect_to "/books"

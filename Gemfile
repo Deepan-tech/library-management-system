@@ -75,3 +75,6 @@ gem "caxlsx"
 gem "omniauth"
 gem "omniauth-oauth2"
 gem "omniauth-google-oauth2"
+
+gem "prawn"
+gem "prawn-table"

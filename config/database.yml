@@ -11,3 +11,7 @@ default: &default
 development:
   <<: *default
   database: scaffPractice
+
+test:
+  <<: *default
+  database: library_management_manual_test
