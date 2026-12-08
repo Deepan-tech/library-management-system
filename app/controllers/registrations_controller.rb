@@ -9,6 +9,9 @@ class RegistrationsController < ApplicationController
     @departments = Department.all
 
     if @student.save
+       BookMailer.with(student: @student)
+            .signin_confirmation
+            .deliver_now
       redirect_to "/students/#{@student.id}",
                   notice: "Registration successful."
     else

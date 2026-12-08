@@ -1,0 +1,76 @@
+<div style="font-family: Arial, sans-serif;
+            border: 1px solid #ddd;
+            padding: 30px;
+            color: #333;">
+
+  <table width="100%">
+    <tr>
+      <td>
+        <h2>LIBRARY MANAGEMENT</h2>
+        <p>Book Borrowing Receipt</p>
+      </td>
+
+      <td align="right">
+        <h1>BOOK RECEIPT</h1>
+      </td>
+    </tr>
+  </table>
+
+  <hr style="border: 1px solid #e99b28;">
+
+
+  <h3>Student Details</h3>
+
+  <p>
+    Student Name: <%= student.username %><br>
+    Email: <%= student.email %>
+  </p>
+
+
+  <div style="background-color: #f47716;
+              color: white;
+              padding: 10px;
+              text-align: center;
+              font-weight: bold;">
+    BORROWING HISTORY
+  </div>
+
+  <table width="100%" cellpadding="10"
+         cellspacing="0"
+         style="border-collapse: collapse;
+                margin-top: 15px;">
+
+    <thead>
+      <tr style="border-bottom: 1px solid #aaa;">
+        <th align="left">Book Name</th>
+        <th align="left">Borrowed Date</th>
+        <th align="left">Due Date</th>
+      </tr>
+    </thead>
+    
+    <tbody>
+      <% statuses.each_with_index do |status, index| %>
+        <tr style="border-bottom: 1px solid #ddd;">
+          <td><%= index + 1 %></td>
+          <td><%= status.book_copy.book.title %></td>
+          <td><%= status.barrowed_at.strftime("%d-%m-%Y") %></td>
+          <td><%= status.due_at.strftime("%d-%m-%Y") %></td>
+        </tr>
+      <% end %>
+    </tbody>
+
+  </table>
+
+  </table>
+
+  <hr style="border: 1px solid #e99b28;">
+
+  <p>
+    Please return your books on or before their respective due dates.
+  </p>
+
+  <p style="text-align: center; font-size: 12px;">
+    Thank you for using our Library Management System!
+  </p>
+
+</div>

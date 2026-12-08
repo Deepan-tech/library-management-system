@@ -9,19 +9,38 @@ class BookMailer < ApplicationMailer
     )
   end
 
-  def borrow_confirmation
-    @status = params[:status]
-    @student = @status.student
-    @book = @status.book_copy.book
+def borrow_confirmation
+  @status = params[:status]
+  @student = @status.student
 
-    pdf_data = BorrowedBooksPdfService.new(@student).generate
+  @statuses = @student.statuses.includes(book_copy: :book)
 
-    attachments["my_barrowed_books.pdf"] = {
-      mime_type: "application/pdf",
-      content: pdf_data
+  receipt_html = render_to_string(
+    partial: "receipt",
+    formats: [ :html ],
+    layout: false,
+    locals: {
+      student: @student,
+      statuses: @statuses
     }
+  )
 
-    mail(
+  pdf = WickedPdf.new.pdf_from_string(
+    receipt_html,
+    page_size: "A4"
+  )
+
+  attachments["borrowing_receipt.pdf"] = pdf
+
+  mail(
+    to: @student.email,
+    subject: "Book borrowing confirmation"
+  )
+end
+
+  def signin_confirmation
+    @student = params[:student]
+     mail(
       to: @student.email,
       subject: "Book borrowing confirmation"
     )

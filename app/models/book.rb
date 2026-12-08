@@ -26,4 +26,6 @@ class Book < ApplicationRecord
 
   has_many :book_copies, dependent: :destroy
   has_one_attached :cover_image
+
+  # validates :title, presence: true
 end

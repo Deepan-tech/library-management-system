@@ -78,3 +78,11 @@ gem "omniauth-google-oauth2"
 
 gem "prawn"
 gem "prawn-table"
+
+group :development, :test do
+  gem "rspec-rails"
+end
+
+gem "wicked_pdf", "~> 2.8"
+
+# gem "wkhtmltopdf-binary", "~> 0.12.6"
