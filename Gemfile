@@ -86,3 +86,8 @@ end
 gem "wicked_pdf", "~> 2.8"
 
 # gem "wkhtmltopdf-binary", "~> 0.12.6"
+
+
+ group :development, :test do
+  gem "factory_bot_rails"
+ end

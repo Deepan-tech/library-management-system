@@ -28,7 +28,7 @@ class BorrowingsController < ApplicationController
     if borrowed
        BookMailer.with(status: borrowed_status)
             .borrow_confirmation
-            .deliver_now
+            .deliver_later
       redirect_to "/my-books"
     else
       redirect_to "/books"

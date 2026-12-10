@@ -1,7 +1,8 @@
 class Book < ApplicationRecord
-  belongs_to :author
+  belongs_to :author, optional: true
   belongs_to :genre
 
+  
   has_one :publisher, through: :author
   
   belongs_to :previous_book,
@@ -27,5 +28,17 @@ class Book < ApplicationRecord
   has_many :book_copies, dependent: :destroy
   has_one_attached :cover_image
 
-  # validates :title, presence: true
+  validates :title, presence: true
+
+  scope :by_genre, ->(genre_id) {
+    where(genre_id: genre_id)
+  }
+
+  before_validation :normalize_title
+
+private
+
+def normalize_title
+  self.title = title.strip if title.present?
+end
 end
