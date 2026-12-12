@@ -91,3 +91,5 @@ gem "wicked_pdf", "~> 2.8"
  group :development, :test do
   gem "factory_bot_rails"
  end
+
+ gem "rails-controller-testing"
