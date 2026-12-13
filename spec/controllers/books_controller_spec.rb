@@ -39,7 +39,7 @@ RSpec.describe BooksController, type: :controller do
         post :create, params: {book: invalid_attributes}
      }.not_to change(Book, :count)
 
-     expect(response).to have_http_status(:unprocessable_entity)
+     expect(response).to have_http_status(:unprocessable_content)
      expect(response).to render_template(:new)
      end
 
@@ -50,7 +50,7 @@ RSpec.describe BooksController, type: :controller do
            post :create, params: {book: invalid_attributes}
      }.not_to change(Book, :count)
 
-     expect(response).to have_http_status(:unprocessable_entity)
+     expect(response).to have_http_status(:unprocessable_content)
      expect(response).to render_template(:new)
      end
 
@@ -173,7 +173,7 @@ describe "PATCH #update" do
       }
 
       expect(book.reload.title).to eq("Ruby book 10")
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect(response).to render_template(:edit)
     end
   end
@@ -188,4 +188,36 @@ describe "PATCH #update" do
   end
 end
 
+ #-----------------------------testing for DELETE#destroy action---------------------------------
+  describe "DELETE #destroy" do
+  let!(:book) { create(:book) }
+
+  context "with an existing book" do
+    it "deletes the book from the database" do
+      expect {
+        delete :destroy, params: { id: book.id }
+      }.to change(Book, :count).by(-1)
+    end
+
+    it "redirects to the books index page" do
+      delete :destroy, params: { id: book.id }
+
+      expect(response).to redirect_to(books_path)
+    end
+
+    it "returns a see other response" do
+      delete :destroy, params: { id: book.id }
+
+      expect(response).to have_http_status(:see_other)
+    end
+  end
+
+  context "with a nonexistent book" do
+    it "raises an ActiveRecord::RecordNotFound error" do
+      expect {
+        delete :destroy, params: { id: 999999 }
+      }.to raise_error(ActiveRecord::RecordNotFound)
+    end
+  end
+end
 end
