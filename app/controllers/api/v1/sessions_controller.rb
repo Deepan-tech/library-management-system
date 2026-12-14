@@ -14,10 +14,7 @@ module Api
           user = ::Admin.find_by(email: email)
           role = "admin"
         end
-        puts "###################################"
-        puts "#{user.email}"
-        puts "#{role}"
-        puts "###################################"
+
         unless user&.authenticate(password)
           render json: {
             message: "Invalid email or password"

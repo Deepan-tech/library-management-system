@@ -1,4 +1,6 @@
 class AdminDashboardController < ApplicationController
+
+  before_action :require_admin
   def show
     @admin = Admin.find_by(id: session[:admin_id])
     @total_books = Book.count

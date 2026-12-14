@@ -4,6 +4,9 @@ module Api
       attr_accessor :current_user, :current_role
 
       def authenticate_user!
+        puts "@@@@@@@@@@@@@@@@@@@@@@@@@"
+        puts request
+        puts "@@@@@@@@@@@@@2@@@@@@@@@@@@"
         auth_header = request.headers["Authorization"]
 
         token = auth_header&.split(" ",2)&.last
@@ -41,6 +44,7 @@ module Api
            return
          end
       end
+
         def required_admin!
            unless @current_role == "admin"
             render json: {

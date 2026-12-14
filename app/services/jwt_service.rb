@@ -18,5 +18,7 @@ class JwtService
     decoded_token = JWT.decode(token, secret_key, true, algorithm: ALGORITHM)
     decoded_token[0]
     # puts "Decoded Token: #{decoded_token}"
+    rescue JWT::DecodeError
+      nil
   end
 end
