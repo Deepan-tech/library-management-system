@@ -1,7 +1,7 @@
 FactoryBot.define do
   factory :book do
-    # title {"Ruby on rails"}
-    sequence(:title) {|n| "Ruby book #{n}"}
+    title {"Ruby on rails"}
+    # sequence(:title) {|n| "Ruby book #{n}"}
 
     association :author
     association :genre

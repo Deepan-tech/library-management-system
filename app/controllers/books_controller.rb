@@ -4,7 +4,10 @@ def index
   respond_to do |format|
 
     format.html do
-      @genres = Genre.all
+       @genres = Genre.all
+      @authors = Author.all
+
+      @books = BooksFinder.new(book_filter_params).call
     end
 
     format.json do
