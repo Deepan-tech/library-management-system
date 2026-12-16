@@ -69,4 +69,36 @@ RSpec.describe Book, type: :model do
       expect(book.title).to eq("Ruby on Rails")
     end
   end
+
+  describe "validations" do
+  it "is invalid without a title" do
+    book = build(:book, title: nil)
+
+    expect(book).not_to be_valid
+    expect(book.errors[:title]).to be_present
+  end
 end
+
+  describe "publisher association" do
+    it "returns publisher through it's author" do
+      publisher = create(:publisher)
+      author = create(:author, publisher: publisher)
+      book = create(:book, author: author)
+
+      expect(book.publisher).to eq(publisher)
+    end
+  end
+
+  describe "dependent destroy" do
+  it "destroys associated book copies when the book is destroyed" do
+    book = create(:book)
+    book_copy = create(:book_copy, book: book)
+
+    expect {
+      book.destroy
+    }.to change(BookCopy, :count).by(-1)
+
+    expect(BookCopy.exists?(book_copy.id)).to be(false)
+  end
+end
+end 

@@ -4,6 +4,6 @@ FactoryBot.define do
     username {"admin"}
     # sequence(:email) {"|n| admin#{n}@example.com"}
     email {"admin@example.com"}
-    password {"Admin@123"}
+    password {"Password123!"}
   end
 end

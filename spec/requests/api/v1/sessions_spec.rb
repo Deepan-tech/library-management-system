@@ -20,8 +20,8 @@ RSpec.describe "Web Session Authentication", type: :request do
 
     context "when an Admin provides valid credentials" do
       it "logs in the Admin and redirects to the Admin dashboard" do
-        puts "Admin email: #{admin.email}"
-        puts "Password authentication: #{admin.authenticate('Password123!').present?}"
+        # puts "Admin email: #{admin.email}"
+        # puts "Password authentication: #{admin.authenticate('Password123!').present?}"
         post login_path, params: {
           email: admin.email,
           password: "Password123!"
