@@ -73,7 +73,12 @@ end
     end
   end
 
-  
+  private
+
+def book_filter_params
+  params.permit(:title, :author_id, :genre_id)
+end
+
  def book_params
   params.require(:book).permit(
     :title,

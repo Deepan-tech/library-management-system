@@ -3,11 +3,11 @@ require "rails_helper"
 RSpec.describe BooksController, type: :controller do
   let!(:author) {create("author")}
   let!(:genre) {create("genre")}
-
+   
   render_views
 
   let(:valid_attributes) do
-    {
+    {   
       title: "Ruby on Rails",
       isbn: "9780132350884",
       edition: "First Edition",
@@ -166,13 +166,16 @@ describe "PATCH #update" do
   end
 
   context "with invalid parameters" do
+
     it "does not update the book when title is empty" do
+      original_title = book.title
+
       patch :update, params: {
         id: book.id,
         book: { title: "" }
       }
 
-      expect(book.reload.title).to eq("Ruby book 10")
+      expect(book.reload.title).to eq(original_title)
       expect(response).to have_http_status(:unprocessable_content)
       expect(response).to render_template(:edit)
     end
