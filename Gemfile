@@ -93,3 +93,4 @@ gem "wicked_pdf", "~> 2.8"
  end
 
  gem "rails-controller-testing"
+gem "sidekiq", "~> 8.1"

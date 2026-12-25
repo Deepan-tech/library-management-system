@@ -98,4 +98,6 @@ config.action_mailer.smtp_settings = {
 }
 
 config.action_mailer.raise_delivery_errors = true
+
+config.active_job.queue_adapter = :sidekiq
 end
