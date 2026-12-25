@@ -102,3 +102,30 @@ end
   end
 end
 end 
+
+
+#Rspec for Active storage , image testing
+#
+describe "cover_image_attachemnt" do
+  it "attaches and persist the cover images" do
+    book = create(:book)
+
+    image_path = Rails.root.join("spec/fixtures/files/book_cover.jpg")
+
+    File.open(image_path) do |image|
+      book.cover_image.attach(
+        io: image,
+        filename: "book_cover.jpg",
+        content_type: "image/jpg"
+      )
+    end
+
+    expect(book.cover_image.attached?).to be(true)
+
+    book.reload
+
+    expect(book.cover_image.attached?).to be(true)
+    expect(book.cover_image.filename.to_s).to eq("book_cover.jpg")
+    expect(book.cover_image.content_type).to eq("image/jpeg")
+  end
+end
